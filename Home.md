@@ -1,0 +1,1 @@
+Welcome to the CC: Tweaked wiki. This contains documentation for features which are not included in ComputerCraft. Please refer to [ComputerCraft's wiki](http://www.computercraft.info/wiki/Main_Page) for information about the original mod.
