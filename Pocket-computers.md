@@ -4,8 +4,8 @@ One attaches upgrades the same way as one adds an wireless modem: by crafting th
 
 ## `pocket` library methods
 
-### `.equipBack()`
+### `pocket.equipBack()`
 Search the player's inventory for another upgrade, replacing the existing one with that item if found. The inventory search starts from the currently selected slot, allowing one to prioritise upgrades. This will error if no such upgrade can be found.
 
-### `.unequipBack()`
+### `pocket.unequipBack()`
 This removes the pocket computer's existing upgrade. It will error if the computer currently has no upgrade.
