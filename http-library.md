@@ -73,7 +73,7 @@ if not handle then
   printError(err)
 else
   local input = read()
-  handle.send(input(
+  handle.send(input)
   print(input.receive())
 end
 ```
