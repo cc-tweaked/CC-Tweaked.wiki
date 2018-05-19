@@ -1,3 +1,6 @@
+:toc:
+:toc-title: Contents
+
 Pocket computers are much the same as [normal ComputerCraft](http://www.computercraft.info/wiki/Pocket_Computer) but with the ability to use upgrades beyond a normal wireless modem.
 
 One attaches upgrades the same way as one adds an wireless modem: by crafting the upgrade above the pocket computer. Note that only one upgrade may be attached at a time.
