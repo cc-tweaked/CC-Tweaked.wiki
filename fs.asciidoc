@@ -1,0 +1,57 @@
+The `fs` library largely follows that of http://www.computercraft.info/wiki/Fs_(API)[normal ComputerCraft], though with some notable additions to how file handles behave.
+
+[#handleNormalRead]
+== Files opened in text read mode
+This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_text_read_mode[those provided by ComputerCraft].
+
+=== `handle.read(n: number)`
+Read `n` characters from the stream, returning `nil` if there are no more characters left to read:
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "r")
+print(handle.read(5))
+handle.close()
+----
+
+[#handleBinaryRead]
+== Files opened in binary read mode
+This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_read_mode[those provided by ComputerCraft].
+
+=== `handle.read(n: number)`
+Read `n` bytes from the stream, returning `nil` if there are no more characters left to read:
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "rb")
+print(handle.read(5))
+handle.close()
+----
+
+=== `handle.readAll()`
+Read the entire file into a string. This will not attempt to convert the file from unicode, so each character will represent a single byte in the file.
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "rb")
+print(handle.readAll())
+handle.close()
+----
+
+== Files opened in binary write/append mode.
+This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_write.2Fappend_mode[those provided by ComputerCraft].
+
+=== `handle.write(data: string)`
+Write a string to the file as a series of bytes.
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "wb")
+
+-- All three lines are equivalent
+handle.write(24) handle.write(231)
+handle.write(string.byte(24, 231))
+handle.write("\24\231")
+
+handle.close()
+----
