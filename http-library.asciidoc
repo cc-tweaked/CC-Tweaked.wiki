@@ -83,20 +83,39 @@ end
 Attempt to open a websocket connection with the given `url` and `headers`. Returns a websocket handle on success or false and an error message on failure. 
 
 [source,lua]
-```
-local handle, err = http.websocket("ws://demos.kaazing.com/echo")
-if not handle then
+----
+local ws, err = http.websocket("ws://demos.kaazing.com/echo")
+if not ws then
   printError(err)
 else
   local input = read()
-  handle.send(input)
-  print(input.receive())
+  ws.send(input)
+  print(ws.receive())
 end
-```
+----
 
 [#httpWsAsync]
 === `http.websocketAsync(url: string[, headers: table]): true|false, string`
 Attempt to open a websocket connection with the given `url` and `headers`. This will queue a `websocket_success` event if the socket could be opened successfully or `websocket_failure` if it failed.
+
+== HTTP response handles
+The handle returned in `http_success` and some `http_failure` events is similar to that provided by the `fs` API in read and binary-read modes.
+
+=== `response.getResponseCode(): number`
+Returns the numerical https://en.wikipedia.org/wiki/List_of_HTTP_status_codes[HTTP response code] sent by the server.
+
+=== `response.getResponseHeaders(): table`
+Returns a table containing the response's headers, in a format similar to that required by `http.request`. If multiple headers are sent with the same name, they will be combined with a comma.
+
+[source,lua]
+----
+local response, err = http.get("https://example.com")
+if not response then error(err, 0) end
+
+local headers = response.getResponseHeaders()
+print(headers["Content-Type"]) -- text/html
+print(headers["Content-Length"]) -- 1270
+----
 
 == Websocket handles
 The handle enclosed in the `websocket_success` event acts very similarly to the `rednet` API.
