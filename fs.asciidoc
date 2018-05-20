@@ -1,5 +1,8 @@
 The `fs` library largely follows that of http://www.computercraft.info/wiki/Fs_(API)[normal ComputerCraft], though with some notable additions to how file handles behave.
 
+== Configuration
+ * `maximumFilesOpen = 128`: The maximum number of files a computer can have open at the same time. Set to 0 for unlimited.
+
 [#handleNormalRead]
 == Files opened in text read mode
 This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_text_read_mode[those provided by ComputerCraft].
