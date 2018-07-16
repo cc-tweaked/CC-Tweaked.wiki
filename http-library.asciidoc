@@ -11,7 +11,7 @@ The `http` library allows communicating with web servers, sending and receiving 
  * <<httpGet, `http.get`>>
  * <<httpPost, `http.post`>>
  * <<httpCheck, `http.checkURL`>>, <<httpCheckAsync, `http.checkURLAsync`>>
- * <<httpWs`, `http.websocket`>>, <<httpWsAsync, `http.websocketAsync`>>
+ * <<httpWs, `http.websocket`>>, <<httpWsAsync, `http.websocketAsync`>>
 
 [#httpRequest]
 === `http.request(url: string[, postData: string[, headers: table[, binary: boolean]]]): nil`
