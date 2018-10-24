@@ -41,6 +41,33 @@ print(handle.readAll())
 handle.close()
 ----
 
+=== `handle.readLine()`
+Read all text until the next `\n` character or the end of the file. This will not attempt to convert the file from unicode, so each character will represent a single byte in the file.
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "rb")
+for line in handle.readLine do print(line) end
+handle.close()
+----
+
+=== `handle.seek([whence: string[, offset: number]])`
+This acts identically to https://www.lua.org/manual/5.3/manual.html#pdf-file:seek[Lua's own `seek` method]. It gets and sets the file position, measured from the beginning of the file, to the position given by `offset` relative to a position determined by the `whence` parameter:
+
+ * `"set"`: Relative to the beginning of the file.
+ * `"cur"`: Relative to the current position. This is the default mode.
+ * `"end"`: Relative to the end of the file.
+
+In case of success, `seek` returns the new file position, measured in bytes from the beginning of the file. If `seek` fails, it returns `nil`, plus a string describing the error.
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "rb")
+local line = handle.readLine()
+local position = handle.seek()
+handle.close()
+----
+
 == Files opened in binary write/append mode.
 This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_write.2Fappend_mode[those provided by ComputerCraft].
 
@@ -56,5 +83,23 @@ handle.write(24) handle.write(231)
 handle.write(string.byte(24, 231))
 handle.write("\24\231")
 
+handle.close()
+----
+
+=== `handle.seek([whence: string[, offset: number]])`
+This acts identically to https://www.lua.org/manual/5.3/manual.html#pdf-file:seek[Lua's own `seek` method]. It gets and sets the file position, measured from the beginning of the file, to the position given by `offset` relative to a position determined by the `whence` parameter:
+
+ * `"set"`: Relative to the beginning of the file.
+ * `"cur"`: Relative to the current position. This is the default mode.
+ * `"end"`: Relative to the end of the file.
+
+In case of success, `seek` returns the new file position, measured in bytes from the beginning of the file. If `seek` fails, it returns `nil`, plus a string describing the error.
+
+
+[source,lua]
+----
+local handle = fs.open("file.txt", "wb")
+handle.writeLine("Hello")
+local position = handle.seek()
 handle.close()
 ----
