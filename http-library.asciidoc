@@ -127,7 +127,7 @@ The handle enclosed in the `websocket_success` event acts very similarly to the 
  * <<wsEvClosed, Event `websocket_closed`>>
 
 [#wsSend]
-=== `websocket.send(messsage: string)`
+=== `websocket.send(messsage: string[, binary: boolean])`
 Send a message to the remote server. This will error if the socket has been disconnected.
 
 [#wsReceive]
