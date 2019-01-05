@@ -131,16 +131,16 @@ The handle enclosed in the `websocket_success` event acts very similarly to the 
 Send a message to the remote server. This will error if the socket has been disconnected.
 
 [#wsReceive]
-=== `websocket.receive(): string`
+=== `websocket.receive(): string, boolean`
 Wait until a message has been received from this handle. This is equivalent to the following Lua code:
 
 [source,lua]
 ```
 local function receive()
   while true do
-    local event, url, contents = os.pullEvent()
+    local event, url, contents, is_binary = os.pullEvent()
     if event == "websocket_message" and url == _url then
-      return contents
+      return contents, is_binary
     end
   end
 end
@@ -151,9 +151,9 @@ end
 Close this handle. One should always do this after finishing using a handle, in order to free up resources.
 
 [#wsEvMessage]
-=== Event `websocket_message`: `url: string`, `contents: string`
+=== Event `websocket_message`: `url: string, contents: string, binary: boolean`
 Queued when a websocket recieves a message. One may listen to this event instead of using `.receive()`
 
 [#wsEvClosed]
-=== Event `websocket_closed`: `url: string`
+=== Event `websocket_closed`: `url: string, reason: string|nil, status: number|nil`
 Queued when a websocket is closed.
