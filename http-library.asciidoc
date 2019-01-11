@@ -1,10 +1,16 @@
 The `http` library allows communicating with web servers, sending and receiving data from them. For more complete documentation, please refer to the http://www.computercraft.info/wiki/HTTP_%28API%29[associated CC wiki page].
 
 == Configuration
- * `http_enable = true`: Whether the HTTP library is enabled.
- * `http_websocket_enable = true`: Whether websocket support is enabled.
- * `http_whitelist = ["*"]`:  A list of domain wildcards and IP ranges in https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing[CIDR notation] that computers are allowed to access.
- * `http_blacklist = [ "127.0.0.0/8", ... ]`: A list of domain wildcards and IP ranges in CIDR notation that computers cannot access.
+ * `http.enabled = true`: Whether the HTTP library is enabled.
+ * `http.websocket_enabled = true`: Whether websocket support is enabled.
+ * `http.whitelist = ["*"]`:  A list of domain wildcards and IP ranges in https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing[CIDR notation] that computers are allowed to access.
+ * `http.blacklist = [ "127.0.0.0/8", ... ]`: A list of domain wildcards and IP ranges in CIDR notation that computers cannot access.
+ * `http.timeout = 30000`: The period of time (in milliseconds) to wait before a HTTP request times out. Set to 0 for unlimited.
+ * `http.max_requests = 16`: The number of http requests a computer can make at one time. Additional requests will be queued, and sent when the running requests have finished. Set to 0 for unlimited.
+ * `http.max_download = 16777216`: The maximum size (in bytes) that a computer can download in a single request. Note that responses may receive more data than allowed, but this data will not be returned to the client.
+ * `http.max_upload = 4194304`: The maximum size (in bytes) that a computer can upload in a single request. This includes headers and POST text.
+ * `http.max_websockets = 4`: The number of websockets a computer can have open at one time. Set to 0 for unlimited.
+ * `http.max_websocket_message = 65536`: The maximum size (in bytes) that a computer can send or receive in one websocket packet.
 
 == `http` library
  * <<httpRequest, `http.request`>>
