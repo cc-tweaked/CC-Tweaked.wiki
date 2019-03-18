@@ -5,7 +5,7 @@ The `fs` library largely follows that of http://www.computercraft.info/wiki/Fs_(
 
 [#handleNormalRead]
 == Files opened in text read mode
-This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_text_read_mode[those provided by ComputerCraft].
+This provides the following methods **in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_text_read_mode[those provided by ComputerCraft]**.
 
 === `handle.read(n: number)`
 Read `n` characters from the stream, returning `nil` if there are no more characters left to read:
@@ -19,7 +19,7 @@ handle.close()
 
 [#handleBinaryRead]
 == Files opened in binary read mode
-This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_read_mode[those provided by ComputerCraft].
+This provides the following methods **in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_read_mode[those provided by ComputerCraft]**.
 
 === `handle.read(n: number)`
 Read `n` bytes from the stream, returning `nil` if there are no more characters left to read:
@@ -69,7 +69,7 @@ handle.close()
 ----
 
 == Files opened in binary write/append mode.
-This provides the following methods in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_write.2Fappend_mode[those provided by ComputerCraft].
+This provides the following methods **in addition to http://www.computercraft.info/wiki/Fs.open#Files_opened_in_binary_write.2Fappend_mode[those provided by ComputerCraft]**.
 
 === `handle.write(data: string)`
 Write a string to the file as a series of bytes.
