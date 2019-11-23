@@ -1,0 +1,19 @@
+CC: Tweaked tries to remain as compatible between versions as possible, meaning you should be able to run code written on very old versions of ComputerCraft on the latest version of the mod. However, some changes to the underlying game, or ComputerCraft's own internals may make incompatible.
+
+This page serves as documentation for breaking changes and "gotchas" one should look out for between CC:T versions.
+
+## Minecraft 1.12 to 1.13
+ - The "key code" for [`key`][key_event] and [`key_up`][key_up_event]s has changed, due to Minecraft updating to LWJGL 3. Make sure you're using the constants provided by the [`keys`][keys] API, rather than hard-coding numerical values.
+
+ - Minecraft 1.13 removed the concept of item damage and block metadata (see ["The Flattening"][flattening]). As a result `turtle.inspect` no longer provides block metadata, and `turtle.getItemDetail` no longer provides damage.
+
+   - Block states (`turtle.inspect().state`) should provide all the same information as block metadata, but in a much more understandable format.
+   - Item and block names now represent a unique item type. For instance, wool is split into 16 separate items (`minecraft:white_wool`, etc...) rather than a single `minecraft:wool` with each meta/damage value specifying the colour.
+
+   
+
+
+[key_event]: https://wiki.computercraft.cc/Key_event
+[key_up_event]: https://wiki.computercraft.cc/Key_up_event
+[keys]: https://wiki.computercraft.cc/Keys_API
+[flattening]: https://minecraft.gamepedia.com/Java_Edition_1.13/Flattening
