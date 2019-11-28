@@ -10,8 +10,10 @@ This page serves as documentation for breaking changes and "gotchas" one should 
    - Block states (`turtle.inspect().state`) should provide all the same information as block metadata, but in a much more understandable format.
    - Item and block names now represent a unique item type. For instance, wool is split into 16 separate items (`minecraft:white_wool`, etc...) rather than a single `minecraft:wool` with each meta/damage value specifying the colour.
 
-   
+ - Custom ROMs are now provided using Data packs rather than resource packs. This should mostly be a matter of renaming the "assets" folder to "data", and placing it in "datapacks", but there are a couple of other gotchas to look out for:
 
+   - Data packs [impose some restrictions on file names](https://minecraft.gamepedia.com/Tutorials/Creating_a_data_pack#Legal_characters). As a result, your programs and directories must all be lower case.
+   - Due to how data packs are read by CC: Tweaked, you may need to use the `/reload` command to see changes to your pack show up on the computer.
 
 [key_event]: https://wiki.computercraft.cc/Key_event
 [key_up_event]: https://wiki.computercraft.cc/Key_up_event
