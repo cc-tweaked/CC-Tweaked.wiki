@@ -1,4 +1,6 @@
-CC: Tweaked has some relatively basic support for Minetweaker
+CC: Tweaked has some relatively basic support for CraftTweaker. We currently expose the following API for customising turtle upgrades. This should allow you to add upgrades and remove and replace existing ones.
+
+## `dan200.computercraft.turtle`
 
 ### `dan200.computercraft.turtle.removeUpgrade(id: String)`
 Remove an upgrade with a specific name.
