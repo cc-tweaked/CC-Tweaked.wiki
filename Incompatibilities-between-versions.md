@@ -15,6 +15,9 @@ This page serves as documentation for breaking changes and "gotchas" one should 
    - Data packs [impose some restrictions on file names](https://minecraft.gamepedia.com/Tutorials/Creating_a_data_pack#Legal_characters). As a result, your programs and directories must all be lower case.
    - Due to how data packs are read by CC: Tweaked, you may need to use the `/reload` command to see changes to your pack show up on the computer.
 
+## Minecraft 1.8 to 1.12
+ - Programs run via `shell.run` are now started in their own isolated environment. This means globals set by programs, will not be accessible outside of this program.
+
 [key_event]: https://wiki.computercraft.cc/Key_event
 [key_up_event]: https://wiki.computercraft.cc/Key_up_event
 [keys]: https://wiki.computercraft.cc/Keys_API
