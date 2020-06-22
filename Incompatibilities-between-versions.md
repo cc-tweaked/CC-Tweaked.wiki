@@ -2,6 +2,12 @@ CC: Tweaked tries to remain as compatible between versions as possible, meaning 
 
 This page serves as documentation for breaking changes and "gotchas" one should look out for between CC:T versions.
 
+## Minecraft 1.14 to 1.15
+ - The config file has now been split into client and server config files.
+   - Client config can be found in `config/computercraft-client.toml`.
+   - Server config can be found in `saves/<world>/serverconfig/computercraft-server.toml`. These are now save-specific - it is currently possible to have a global configuration. However, you can create a default config by placing it in `defaultconfigs/computercraft-server.toml`.
+ - The ComputerCraft Java API has been entirely rewritten, to allow for more efficient Lua/Java interop. This should have no impact on users, but should make the API easier to use, and reduce overhead.
+
 ## Minecraft 1.12 to 1.13
  - The "key code" for [`key`][key_event] and [`key_up`][key_up_event]s has changed, due to Minecraft updating to LWJGL 3. Make sure you're using the constants provided by the [`keys`][keys] API, rather than hard-coding numerical values.
 
