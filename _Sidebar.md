@@ -1,4 +1,4 @@
-## Community
+## External links
  - [tweaked.cc](https://tweaked.cc/)
  - [IRC](https://webchat.esper.net/?channels=computercraft)
  - [Discord](https://discord.computercraft.cc/)
