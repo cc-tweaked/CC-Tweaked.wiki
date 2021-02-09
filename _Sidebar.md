@@ -1,0 +1,8 @@
+## Common issues/questions
+ - [Allowing access to local IPs](https://github.com/SquidDev-CC/CC-Tweaked/wiki/Allowing-access-to-local-IPs)
+ - [Incompatibilities between versions](https://github.com/SquidDev-CC/CC-Tweaked/wiki/Incompatibilities-between-versions)
+ - [Monitor rendering issues](https://github.com/SquidDev-CC/CC-Tweaked/wiki/Monitor-renderers)
+
+## Resources
+ - [CraftTweaker](https://github.com/SquidDev-CC/CC-Tweaked/wiki/CraftTweaker)
+ - [Monitor texture reference](https://github.com/SquidDev-CC/CC-Tweaked/wiki/Monitor-texture-reference)
