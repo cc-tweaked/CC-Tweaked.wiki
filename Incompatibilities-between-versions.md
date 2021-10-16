@@ -7,7 +7,7 @@ This page serves as documentation for breaking changes and "gotchas" one should 
    - Client config can be found in `config/computercraft-client.toml`.
    - Server config can be found in `saves/<world>/serverconfig/computercraft-server.toml`. These are now save-specific - it is currently impossible to have a global configuration. However, you can create a default config by placing it in `defaultconfigs/computercraft-server.toml`.
  - The ComputerCraft Java API has been entirely rewritten to allow for more efficient Lua/Java interop. This should have no impact on users, but makes the API easier to use and reduces overhead.
- - The default treasure disks have been entirely removed. They are now added [by an external data pack](https://github.com/SquidDev-CC/treasure-disks), which also registers them as dungeon loot. The same system may be used to provide your own loot disks.
+ - The default treasure disks have been entirely removed. They are now added [by an external data pack](https://github.com/cc-tweaked/treasure-disks), which also registers them as dungeon loot. The same system may be used to provide your own loot disks.
  - `turtle.getItemDetail` no longer includes damage by default. One must now pass `true` [as the second parameter](https://tweaked.cc/module/turtle.html#v:getItemDetail). `turtle.getItemDetail()` becomes `turtle.getItemDetail(nil, true)`, and `turtle.getItemDetail(slot)` becomes `turtle.getItemDetail(slot, true)`.
 
 ## Minecraft 1.12 to 1.13
@@ -24,13 +24,13 @@ This page serves as documentation for breaking changes and "gotchas" one should 
 
    - Data packs [impose some restrictions on file names](https://minecraft.gamepedia.com/Tutorials/Creating_a_data_pack#Legal_characters). As a result, your programs and directories must all be lower case.
    - Due to how data packs are read by CC: Tweaked, you may need to use the `/reload` command to see changes to your pack show up on the computer.
-   - See [the example datapack](https://github.com/SquidDev-CC/datapack-example) for how to get started.
+   - See [the example datapack](https://github.com/cc-tweaked/datapack-example) for how to get started.
 
 ## Minecraft 1.8 to 1.12
  - Programs run via `shell.run` are now started in their own isolated environment. This means globals set by programs will not be accessible outside of this program.
  - (CC: Tweaked 1.88.0+) Computers now _always_ keep their ID when broken, meaning that unlabelled computers/items do not stack.
 
-[key_event]: https://wiki.computercraft.cc/Key_event
-[key_up_event]: https://wiki.computercraft.cc/Key_up_event
-[keys]: https://wiki.computercraft.cc/Keys_API
+[key_event]: https://tweaked.cc/event/key.html
+[key_up_event]: https://tweaked.cc/event/key_up.html
+[keys]: https://tweaked.cc/module/keys.html
 [flattening]: https://minecraft.gamepedia.com/Java_Edition_1.13/Flattening
