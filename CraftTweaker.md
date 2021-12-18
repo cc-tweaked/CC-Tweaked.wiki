@@ -1,3 +1,5 @@
+> **Important:** This only applies for Minecraft versions between 1.12 and 1.16. In later versions, this functionality was replaced with datapacks.
+
 CC: Tweaked has some relatively basic support for CraftTweaker. We currently expose the following API for customising turtle upgrades. This should allow you to add upgrades and remove and replace existing ones.
 
 ## A note on turtle "adjectives"
