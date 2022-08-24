@@ -26,6 +26,8 @@ This page serves as documentation for breaking changes and "gotchas" one should 
    - Due to how data packs are read by CC: Tweaked, you may need to use the `/reload` command to see changes to your pack show up on the computer.
    - See [the example datapack](https://github.com/cc-tweaked/datapack-example) for how to get started.
 
+ - Turtles can now be waterlogged and move "through" water sources rather than breaking them.
+
 ## Minecraft 1.8 to 1.12
  - Programs run via `shell.run` are now started in their own isolated environment. This means globals set by programs will not be accessible outside of this program.
  - (CC: Tweaked 1.88.0+) Computers now _always_ keep their ID when broken, meaning that unlabelled computers/items do not stack.
